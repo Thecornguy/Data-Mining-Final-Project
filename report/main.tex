@@ -1,18 +1,19 @@
 \documentclass[12pt,a4paper]{article}
-\usepackage[utf8]{{inputenc}}
-\usepackage[T1,T5]{{fontenc}}
-\usepackage{{mathptmx}}
-\usepackage[margin=25mm]{{geometry}}
-\usepackage{{graphicx}}
-\usepackage{{array}}
-\usepackage{{hyperref}}
-\usepackage{{xcolor}}
-\usepackage{{listings}}
-\lstset{{
+\usepackage[utf8]{inputenc}
+\usepackage[T1,T5]{fontenc}
+\usepackage{mathptmx}
+\usepackage[margin=25mm]{geometry}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{array}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{listings}
+\lstset{
   basicstyle=\ttfamily\footnotesize,
-  backgroundcolor=\color[gray]{{0.97}},
+  backgroundcolor=\color[gray]{0.97},
   frame=single,
-  rulecolor=\color[gray]{{0.82}},
+  rulecolor=\color[gray]{0.82},
   breaklines=true,
   columns=fullflexible,
   keepspaces=true,
@@ -20,94 +21,94 @@
   tabsize=4,
   aboveskip=6pt,
   belowskip=6pt
-}}
-\lstdefinestyle{{java}}{{
+}
+\lstdefinestyle{java}{
   language=Java,
-  keywordstyle=\color[rgb]{{0.0,0.25,0.65}}\bfseries,
-  commentstyle=\color[rgb]{{0.25,0.45,0.25}}\itshape,
-  stringstyle=\color[rgb]{{0.6,0.1,0.1}}
-}}
-\lstdefinestyle{{output}}{{
+  keywordstyle=\color[rgb]{0.0,0.25,0.65}\bfseries,
+  commentstyle=\color[rgb]{0.25,0.45,0.25}\itshape,
+  stringstyle=\color[rgb]{0.6,0.1,0.1}
+}
+\lstdefinestyle{output}{
   basicstyle=\ttfamily\scriptsize,
-  backgroundcolor=\color[gray]{{0.96}},
+  backgroundcolor=\color[gray]{0.96},
   frame=single,
-  rulecolor=\color[gray]{{0.80}}
-}}
-\setlength{{\parindent}}{{0pt}}
-\setlength{{\parskip}}{{6pt}}
-\setlength{{\emergencystretch}}{{3em}}
-\pagestyle{{empty}}
-\graphicspath{{{{figures/}}}}
-\setcounter{{tocdepth}}{{3}}
-\setcounter{{secnumdepth}}{{3}}
-\renewcommand{{\contentsname}}{{Table of Contents}}
+  rulecolor=\color[gray]{0.80}
+}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{3em}
+\pagestyle{empty}
+\graphicspath{{figures/}}
+\setcounter{tocdepth}{3}
+\setcounter{secnumdepth}{3}
+\renewcommand{\contentsname}{Table of Contents}
 
-\begin{{document}}
+\begin{document}
 
 % Cover Page
-\begin{{center}}
-\textbf{{VIETNAM NATIONAL UNIVERSITY, HO CHI MINH CITY}}\par
-\textbf{{INTERNATIONAL UNIVERSITY}}\par
-\vspace{{6pt}}
-\includegraphics[width=137.20bp]{{logo-vector-IU-01.png}}\par
-\vspace{{10pt}}
-{{\Large \textbf{{Data Mining Project Report}}}}\par
-\vspace{{6pt}}
-\textbf{{Course:}} IT160IU -- Data Mining\par
-\textbf{{Semester:}} Fall 2026\par
-\textbf{{Instructor:}} Dr.\ Nguyen Thi Thanh Sang\par
-\vspace{{6pt}}
-\textbf{{Task: Build a data mining framework from scratch incorporating a classification/prediction model and a sequence/pattern mining algorithm.}}\par
-\vspace{{10pt}}
+\begin{center}
+\textbf{VIETNAM NATIONAL UNIVERSITY, HO CHI MINH CITY}\par
+\textbf{INTERNATIONAL UNIVERSITY}\par
+\vspace{6pt}
+\includegraphics[width=137.20bp]{logo-vector-IU-01.png}\par
+\vspace{10pt}
+{\Large \textbf{Data Mining Project Report}}\par
+\vspace{6pt}
+\textbf{Course:} IT160IU -- Data Mining\par
+\textbf{Semester:} Fall 2026\par
+\textbf{Instructor:} Dr.\ Nguyen Thi Thanh Sang\par
+\vspace{6pt}
+\textbf{Task: Build a data mining framework from scratch incorporating a classification/prediction model and a sequence/pattern mining algorithm.}\par
+\vspace{10pt}
 \small
-\setlength{{\tabcolsep}}{{6pt}}
-\renewcommand{{\arraystretch}}{{1.15}}
-\begin{{tabular}}{{|l|l|}}
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{|l|l|}
 \hline
-\textbf{{Name}} & \textbf{{Student ID}} \\ \hline
+\textbf{Name} & \textbf{Student ID} \\ \hline
 Nguyễn Trường Vỹ (Leader) & MAMAIU23071 \\ \hline
 Cao Đức Thịnh & MAMAIU23057 \\ \hline
 Trần Thanh Sơn & MAMAIU23050 \\ \hline
 Trương Gia Kiệt & MAMAIU23031 \\ \hline
 Ngô Khả Luận & MAMAIU23036 \\ \hline
-\end{{tabular}}
-\end{{center}}
+\end{tabular}
+\end{center}
 \clearpage
 
 \begingroup
-\setlength{{\parskip}}{{0pt}}
+\setlength{\parskip}{0pt}
 \small
 \tableofcontents
 \endgroup
 \clearpage
 
-\section{{Introduction}}
+\section{Introduction}
 This project develops an end-to-end data mining framework written in Java 17 using the Weka 3.8.6 library (managed via Maven). The framework addresses two complementary tasks: (1) building and evaluating supervised classification models to predict heart disease status from patient records, and (2) discovering interpretable association patterns using the Apriori algorithm. Emphasis is placed on leakage-free preprocessing, reproducibility, and model persistence.
 
-\begin{{itemize}}
-\item \textbf{{Objective:}} Build a modular data mining framework from scratch incorporating classification/prediction models (Naive Bayes and Random Forest, plus a feature-selected and class-balanced Random Forest variant) and an association/pattern mining method (Apriori).
-\item \textbf{{Dataset Used:}} The Heart Disease dataset (\texttt{{heart\_disease.csv}}), containing 10,000 patient records and 21 attributes covering demographic information (age, gender), lifestyle habits (smoking, exercise, alcohol, sleep, stress, sugar consumption), clinical measurements (blood pressure, cholesterol, BMI, triglycerides, fasting blood sugar, CRP, homocysteine), and medical history (diabetes, family heart disease). The target attribute is \texttt{{Heart Disease Status}} (\texttt{{No}}: 8,000 [80\%]; \texttt{{Yes}}: 2,000 [20\%]).
-\end{{itemize}}
+\begin{itemize}
+\item \textbf{Objective:} Build a modular data mining framework from scratch incorporating classification/prediction models (Naive Bayes and Random Forest, plus a feature-selected and class-balanced Random Forest variant) and an association/pattern mining method (Apriori).
+\item \textbf{Dataset Used:} The Heart Disease dataset (\texttt{heart\_disease.csv}), containing 10,000 patient records and 21 attributes covering demographic information (age, gender), lifestyle habits (smoking, exercise, alcohol, sleep, stress, sugar consumption), clinical measurements (blood pressure, cholesterol, BMI, triglycerides, fasting blood sugar, CRP, homocysteine), and medical history (diabetes, family heart disease). The target attribute is \texttt{Heart Disease Status} (\texttt{No}: 8,000 [80\%]; \texttt{Yes}: 2,000 [20\%]).
+\end{itemize}
 
-\textbf{{Core Concepts and Significance:}}
-\begin{{itemize}}
-\item \textbf{{Data Mining \& Preprocessing:}} Raw clinical datasets contain mixed numeric/nominal types, missing entries (\textless{}1\% per predictor), and severe class imbalance (80/20). Proper cleaning and fold-local imputation prevent spurious patterns and data leakage.
-\item \textbf{{Supervised Classification:}} Learning a mapping from clinical and lifestyle features to a discrete target label (\texttt{{No}}/\texttt{{Yes}}). Naive Bayes serves as a fast probabilistic baseline, while Random Forest provides a nonlinear ensemble of 100 decision trees.
-\item \textbf{{Pattern / Association Rule Mining:}} Using Apriori on discretized attributes to uncover frequent co-occurring feature combinations (\textit{{support}}, \textit{{confidence}}, \textit{{lift}}) that aid clinical interpretability.
-\item \textbf{{Clinical Significance:}} In medical screening, missing positive cases (false negatives) is far costlier than false alarms. Consequently, evaluation must go beyond overall accuracy to examine minority-class recall, F1-score, balanced accuracy, macro F1, and ROC AUC.
-\end{{itemize}}
+\textbf{Core Concepts and Significance:}
+\begin{itemize}
+\item \textbf{Data Mining \& Preprocessing:} Raw clinical datasets contain mixed numeric/nominal types, missing entries (\textless{}1\% per predictor), and severe class imbalance (80/20). Proper cleaning and fold-local imputation prevent spurious patterns and data leakage.
+\item \textbf{Supervised Classification:} Learning a mapping from clinical and lifestyle features to a discrete target label (\texttt{No}/\texttt{Yes}). Naive Bayes serves as a fast probabilistic baseline, while Random Forest provides a nonlinear ensemble of 100 decision trees.
+\item \textbf{Pattern / Association Rule Mining:} Using Apriori on discretized attributes to uncover frequent co-occurring feature combinations (\textit{support}, \textit{confidence}, \textit{lift}) that aid clinical interpretability.
+\item \textbf{Clinical Significance:} In medical screening, missing positive cases (false negatives) is far costlier than false alarms. Consequently, evaluation must go beyond overall accuracy to examine minority-class recall, F1-score, balanced accuracy, macro F1, and ROC AUC.
+\end{itemize}
 
-\section{{Data Pre-Processing}}
-\textbf{{Objective:}} Clean and prepare the raw dataset for unbiased analysis and modeling.
+\section{Data Pre-Processing}
+\textbf{Objective:} Clean and prepare the raw dataset for unbiased analysis and modeling.
 
-\subsection{{Raw Data Overview}}
-The raw dataset (\texttt{{heart\_disease.csv}}) consists of 10,000 instances and 21 attributes (20 predictors and 1 nominal target). Table~1 summarizes all attributes prior to cleaning.
+\subsection{Raw Data Overview}
+The raw dataset (\texttt{heart\_disease.csv}) consists of 10,000 instances and 21 attributes (20 predictors and 1 nominal target). Table~1 summarizes all attributes prior to cleaning.
 
-\begin{{center}}
+\begin{center}
 \scriptsize
-\begin{{tabular}}{{|r|l|l|r|l|}}
+\begin{tabular}{|r|l|l|r|l|}
 \hline
-\textbf{{\#}} & \textbf{{Attribute}} & \textbf{{Type}} & \textbf{{Missing}} & \textbf{{Range / Distinct}} \\ \hline
+\textbf{\#} & \textbf{Attribute} & \textbf{Type} & \textbf{Missing} & \textbf{Range / Distinct} \\ \hline
 1 & Age & numeric & 29 & 18.0 -- 80.0 (mean 49.3) \\ \hline
 2 & Gender & nominal & 19 & 2 categories \\ \hline
 3 & Blood Pressure & numeric & 19 & 120.0 -- 180.0 (mean 149.8) \\ \hline
@@ -129,42 +130,42 @@ The raw dataset (\texttt{{heart\_disease.csv}}) consists of 10,000 instances and
 19 & CRP Level & numeric & 26 & 0.0 -- 15.0 (mean 7.5) \\ \hline
 20 & Homocysteine Level & numeric & 20 & 5.0 -- 20.0 (mean 12.5) \\ \hline
 21 & Heart Disease Status (Target) & nominal & 0 & 2 categories (No: 8,000; Yes: 2,000) \\ \hline
-\end{{tabular}}
-\end{{center}}
+\end{tabular}
+\end{center}
 
-\subsection{{Data Cleaning Process}}
-\begin{{itemize}}
-\item \textbf{{Handling Missing Values:}} All 20 predictors have minor missingness (19--32 missing entries each, or 0.19\%--0.32\%, totaling 499 missing cells), while the target has 0 missing labels. To avoid data leakage during cross-validation, \texttt{{HandleDirty.prepareForEvaluation}} preserves predictor missingness in \texttt{{training.arff}} so \texttt{{ReplaceMissingValues}} (mean/mode imputation) is fitted strictly inside each training fold. Separately, \texttt{{HandleDirty.apply}} produces a descriptive export (\texttt{{After\_Cleaning.arff}}) with 0 missing values.
-\end{{itemize}}
+\subsection{Data Cleaning Process}
+\begin{itemize}
+\item \textbf{Handling Missing Values:} All 20 predictors have minor missingness (19--32 missing entries each, or 0.19\%--0.32\%, totaling 499 missing cells), while the target has 0 missing labels. To avoid data leakage during cross-validation, \texttt{HandleDirty.prepareForEvaluation} preserves predictor missingness in \texttt{training.arff} so \texttt{ReplaceMissingValues} (mean/mode imputation) is fitted strictly inside each training fold. Separately, \texttt{HandleDirty.apply} produces a descriptive export (\texttt{After\_Cleaning.arff}) with 0 missing values.
+\end{itemize}
 
-\begin{{center}}
-\includegraphics[width=350bp]{{page-07-figure-01-1.png}}
-\end{{center}}
+\begin{center}
+\includegraphics[width=350bp]{page-07-figure-01-1.png}
+\end{center}
 
-\begin{{center}}
-\includegraphics[width=360bp]{{page-08-figure-02-1.png}}
-\end{{center}}
+\begin{center}
+\includegraphics[width=360bp]{page-08-figure-02-1.png}
+\end{center}
 
-\begin{{itemize}}
-\item \textbf{{Removing Duplicates:}} Exact full-row duplicate detection is performed via \texttt{{HandleDirty.prepareForEvaluation}} using full-instance key comparison. In this dataset, 0 exact duplicates and 0 missing-label rows were found and removed.
-\item \textbf{{Addressing Outliers:}} Exploratory outlier inspection was conducted across all 9 numeric attributes using the Interquartile Range (IQR) rule ($[\text{{Q1}} - 1.5\cdot\text{{IQR}},\, \text{{Q3}} + 1.5\cdot\text{{IQR}}]$). As shown in the boxplots and summary table below, 0 statistical outliers were detected; valid medical values are preserved in the evaluation pipeline.
-\end{{itemize}}
+\begin{itemize}
+\item \textbf{Removing Duplicates:} Exact full-row duplicate detection is performed via \texttt{HandleDirty.prepareForEvaluation} using full-instance key comparison. In this dataset, 0 exact duplicates and 0 missing-label rows were found and removed.
+\item \textbf{Addressing Outliers:} Exploratory outlier inspection was conducted across all 9 numeric attributes using the Interquartile Range (IQR) rule ($[\text{Q1} - 1.5\cdot\text{IQR},\, \text{Q3} + 1.5\cdot\text{IQR}]$). As shown in the boxplots and summary table below, 0 statistical outliers were detected; valid medical values are preserved in the evaluation pipeline.
+\end{itemize}
 
-\begin{{center}}
-\includegraphics[width=420bp]{{page-09-figure-01-1.png}}
-\end{{center}}
-\begin{{center}}
-\includegraphics[width=420bp]{{page-09-figure-02-1.png}}
-\end{{center}}
-\begin{{center}}
-\includegraphics[width=420bp]{{page-09-figure-03-1.png}}
-\end{{center}}
+\begin{center}
+\includegraphics[width=420bp]{page-09-figure-01-1.png}
+\end{center}
+\begin{center}
+\includegraphics[width=420bp]{page-09-figure-02-1.png}
+\end{center}
+\begin{center}
+\includegraphics[width=420bp]{page-09-figure-03-1.png}
+\end{center}
 
-\begin{{center}}
+\begin{center}
 \scriptsize
-\begin{{tabular}}{{|l|r|r|r|l|l|r|}}
+\begin{tabular}{|l|r|r|r|l|l|r|}
 \hline
-\textbf{{Attribute}} & \textbf{{Q1}} & \textbf{{Q3}} & \textbf{{IQR}} & \textbf{{IQR Bounds}} & \textbf{{Observed [Min, Max]}} & \textbf{{Outliers}} \\ \hline
+\textbf{Attribute} & \textbf{Q1} & \textbf{Q3} & \textbf{IQR} & \textbf{IQR Bounds} & \textbf{Observed [Min, Max]} & \textbf{Outliers} \\ \hline
 Age & 34.00 & 65.00 & 31.00 & [-12.5, 111.5] & [18.0, 80.0] & 0 \\ \hline
 Blood Pressure & 134.00 & 165.00 & 31.00 & [87.5, 211.5] & [120.0, 180.0] & 0 \\ \hline
 Cholesterol Level & 187.00 & 263.00 & 76.00 & [73.0, 377.0] & [150.0, 300.0] & 0 \\ \hline
@@ -174,198 +175,405 @@ Triglyceride Level & 176.00 & 326.00 & 150.00 & [-49.0, 551.0] & [100.0, 400.0] 
 Fasting Blood Sugar & 99.00 & 141.00 & 42.00 & [36.0, 204.0] & [80.0, 160.0] & 0 \\ \hline
 CRP Level & 3.67 & 11.26 & 7.58 & [-7.7, 22.6] & [0.0, 15.0] & 0 \\ \hline
 Homocysteine Level & 8.72 & 16.14 & 7.42 & [-2.4, 27.3] & [5.0, 20.0] & 0 \\ \hline
-\end{{tabular}}
-\end{{center}}
+\end{tabular}
+\end{center}
 
-\subsection{{Data Transformation}}
-\begin{{itemize}}
-\item \textbf{{Feature Selection (Information Gain + Ranker):}} In \texttt{{FeatureSelection.java}}, \texttt{{InfoGainAttributeEval}} paired with \texttt{{Ranker}} evaluates predictor relevance and retains up to the top 11 attributes. Inside the \texttt{{RANDOMFOREST\_SELECTED\_BALANCED}} pipeline, this filter is fitted strictly on each training fold.
-\item \textbf{{Discretization for Association Mining:}} In \texttt{{SequenceMining.java}}, Weka's \texttt{{Discretize}} filter partitions all numeric attributes into 5 equal-width interval bins prior to running Apriori.
-\end{{itemize}}
+\subsection{Data Transformation}
+\begin{itemize}
+\item \textbf{Feature Selection (Information Gain + Ranker):} In \texttt{FeatureSelection.java}, \texttt{InfoGainAttributeEval} paired with \texttt{Ranker} evaluates predictor relevance and retains up to the top 11 attributes. Inside the \texttt{RANDOMFOREST\_SELECTED\_BALANCED} pipeline, this filter is fitted strictly on each training fold.
+\item \textbf{Discretization for Association Mining:} In \texttt{SequenceMining.java}, Weka's \texttt{Discretize} filter partitions all numeric attributes into 5 equal-width interval bins prior to running Apriori.
+\end{itemize}
 
-\begin{{center}}
-\includegraphics[width=410bp]{{page-10-figure-02-1.png}}
-\end{{center}}
+\begin{center}
+\includegraphics[width=410bp]{page-10-figure-02-1.png}
+\end{center}
 
-\subsection*{{Output: Final Cleaned Dataset}}
-\addcontentsline{{toc}}{{subsection}}{{Output: Final Cleaned Dataset}}
-\begin{{itemize}}
-\item \textbf{{\texttt{{output/training.arff}}:}} 10,000 rows, 21 attributes; 0 duplicates, 0 missing target labels; predictor missingness preserved for fold-local imputation.
-\item \textbf{{\texttt{{output/cleaned/After\_Cleaning.arff}}:}} 10,000 rows, 21 attributes; 0 missing cells (descriptive export).
-\item \textbf{{Class Distribution:}} 8,000 \texttt{{No}} (80.0\%) and 2,000 \texttt{{Yes}} (20.0\%).
-\end{{itemize}}
+\subsection*{Output: Final Cleaned Dataset}
+\addcontentsline{toc}{subsection}{Output: Final Cleaned Dataset}
+\begin{itemize}
+\item \textbf{\texttt{output/training.arff}:} 10,000 rows, 21 attributes; 0 duplicates, 0 missing target labels; predictor missingness preserved for fold-local imputation.
+\item \textbf{\texttt{output/cleaned/After\_Cleaning.arff}:} 10,000 rows, 21 attributes; 0 missing cells (descriptive export).
+\item \textbf{Class Distribution:} 8,000 \texttt{No} (80.0\%) and 2,000 \texttt{Yes} (20.0\%).
+\end{itemize}
 
-\begin{{center}}
-\includegraphics[width=250bp]{{page-11-figure-01-2.png}}
-\end{{center}}
+\begin{center}
+\includegraphics[width=250bp]{page-11-figure-01-2.png}
+\end{center}
 
-\section{{Classification/Prediction Algorithm}}
-\textbf{{Objective:}} Implement supervised classification models using the Weka Java API.
+\section{Classification/Prediction Algorithm}
+\textbf{Objective:} Implement supervised classification models using the Weka Java API.
 
-\subsection{{Model Selection}}
+\subsection{Model Selection}
 Two baseline classifiers were selected to represent distinct learning paradigms:
-\begin{{itemize}}
-\item \textbf{{Naive Bayes:}} A fast probabilistic classifier based on Bayes' theorem assuming conditional independence across features. It serves as an interpretable, low-latency baseline.
-\item \textbf{{Random Forest:}} An ensemble of 100 decision trees (\texttt{{numIterations = 100}}, \texttt{{seed = 1}}) combining bootstrap aggregating and random feature subspaces to capture nonlinear interactions and handle noisy mixed-type data.
-\end{{itemize}}
+\begin{itemize}
+\item \textbf{Naive Bayes:} A fast probabilistic classifier based on Bayes' theorem assuming conditional independence across features. It serves as an interpretable, low-latency baseline.
+\item \textbf{Random Forest:} An ensemble of 100 decision trees (\texttt{numIterations = 100}, \texttt{seed = 1}) combining bootstrap aggregating and random feature subspaces to capture nonlinear interactions and handle noisy mixed-type data.
+\end{itemize}
 
-\subsection{{Implementation Process}}
-The raw CSV file is converted to Weka ARFF format using \texttt{{CSVtoARFF.java}} (\texttt{{CSVLoader}} and \texttt{{ArffSaver}}), preserving attribute definitions. The target column (\texttt{{Heart Disease Status}}) is explicitly assigned by name via \texttt{{Load\_data.setTarget}}, and each classifier is wrapped inside Weka's \texttt{{FilteredClassifier}} with fold-local \texttt{{ReplaceMissingValues}} inside a stratified 10-fold cross-validation loop (\texttt{{seed = 1}}). Trained models and their fitted preprocessing pipelines are serialized as \texttt{{ModelBundle}} objects using \texttt{{SerializationHelper}}.
+\subsection{Implementation Process}
+The raw CSV file is converted to Weka ARFF format using \texttt{CSVtoARFF.java} (\texttt{CSVLoader} and \texttt{ArffSaver}), preserving attribute definitions. The target column (\texttt{Heart Disease Status}) is explicitly assigned by name via \texttt{Load\_data.setTarget}, and each classifier is wrapped inside Weka's \texttt{FilteredClassifier} with fold-local \texttt{ReplaceMissingValues} inside a stratified 10-fold cross-validation loop (\texttt{seed = 1}). Trained models and their fitted preprocessing pipelines are serialized as \texttt{ModelBundle} objects using \texttt{SerializationHelper}.
 
-\textbf{{Implementation Challenges:}}
-\begin{{itemize}}
-\item \textbf{{Java 9+ Module Restrictions:}} Running Weka 3.8.6 reflection on Java 17 requires opening internal JDK packages via JVM flags (\texttt{{--add-opens java.base/java.lang=ALL-UNNAMED}}, \texttt{{java.io}}, \texttt{{java.util}}), configured automatically via Maven/JAR execution.
-\item \textbf{{Severe Class Imbalance:}} With an 80/20 class skew and weak feature separability, unbalanced classifiers tend to predict exclusively the majority \texttt{{No}} class.
-\end{{itemize}}
+\textbf{Implementation Challenges:}
+\begin{itemize}
+\item \textbf{Java 9+ Module Restrictions:} Running Weka 3.8.6 reflection on Java 17 requires opening internal JDK packages via JVM flags (\texttt{--add-opens java.base/java.lang=ALL-UNNAMED}, \texttt{java.io}, \texttt{java.util}), configured automatically via Maven/JAR execution.
+\item \textbf{Severe Class Imbalance:} With an 80/20 class skew and weak feature separability, unbalanced classifiers tend to predict exclusively the majority \texttt{No} class.
+\end{itemize}
 
-\subsection{{Results (Baseline Models)}}
-Under stratified 10-fold cross-validation (\texttt{{seed = 1}}), both unbalanced baselines achieve 80.00\% overall accuracy exclusively by predicting every instance as \texttt{{No}} (0.000 recall on \texttt{{Yes}}):
-\begin{{itemize}}
-\item \textbf{{Naive Bayes:}} Accuracy = 80.00\%, Balanced Accuracy = 50.00\%, Macro F1 = 0.4444, Weighted ROC AUC = 0.4928, CV Build Time = 176.84 ms, CV Predict Time = 29.92 ms.
-\item \textbf{{Random Forest:}} Accuracy = 80.00\%, Balanced Accuracy = 50.00\%, Macro F1 = 0.4444, Weighted ROC AUC = 0.5053, CV Build Time = 13,369.89 ms, CV Predict Time = 295.13 ms.
-\end{{itemize}}
+\subsection{Results (Baseline Models)}
+Under stratified 10-fold cross-validation (\texttt{seed = 1}), both unbalanced baselines achieve 80.00\% overall accuracy exclusively by predicting every instance as \texttt{No} (0.000 recall on \texttt{Yes}):
+\begin{itemize}
+\item \textbf{Naive Bayes:} Accuracy = 80.00\%, Balanced Accuracy = 50.00\%, Macro F1 = 0.4444, Weighted ROC AUC = 0.4928, CV Build Time = 176.84 ms, CV Predict Time = 29.92 ms.
+\item \textbf{Random Forest:} Accuracy = 80.00\%, Balanced Accuracy = 50.00\%, Macro F1 = 0.4444, Weighted ROC AUC = 0.5053, CV Build Time = 13,369.89 ms, CV Predict Time = 295.13 ms.
+\end{itemize}
 
-\begin{{center}}
-\includegraphics[width=250bp]{{page-16-figure-04-1.png}}
-\end{{center}}
+\begin{center}
+\includegraphics[width=250bp]{page-16-figure-04-1.png}
+\end{center}
 
-\section{{Improvement of Results}}
-\textbf{{Objective:}} Improve minority-class (\texttt{{Yes}}) detection using fold-local feature selection and class balancing, and extract interpretable patterns via association rule mining.
+\section{Improvement of Results}
+\textbf{Objective:} Improve minority-class (\texttt{Yes}) detection using fold-local feature selection and class balancing, and extract interpretable patterns via association rule mining.
 
-\subsection{{Methodology}}
-\begin{{itemize}}
-\item \textbf{{Why Resample over SMOTE:}} Initial experiments with Weka's \texttt{{SMOTE}} filter encountered compatibility conflicts on mixed nominal/numeric attributes and risked data leakage when applied prior to splitting. We therefore implemented \texttt{{TrainingResample}} (wrapping Weka's \texttt{{Resample}} filter with \texttt{{biasToUniformClass = 1.0}}, \texttt{{sampleSizePercent = 100}}, \texttt{{noReplacement = false}}, \texttt{{seed = 1}}), applied strictly inside each training fold after \texttt{{ReplaceMissingValues}} and \texttt{{InfoGain}} selection of up to 11 predictors (\texttt{{RANDOMFOREST\_SELECTED\_BALANCED}}). Validation folds remain untouched.
-\end{{itemize}}
+\subsection{Methodology}
+\begin{itemize}
+\item \textbf{Why Resample over SMOTE:} Initial experiments with Weka's \texttt{SMOTE} filter encountered compatibility conflicts on mixed nominal/numeric attributes and risked data leakage when applied prior to splitting. We therefore implemented \texttt{TrainingResample} (wrapping Weka's \texttt{Resample} filter with \texttt{biasToUniformClass = 1.0}, \texttt{sampleSizePercent = 100}, \texttt{noReplacement = false}, \texttt{seed = 1}), applied strictly inside each training fold after \texttt{ReplaceMissingValues} and \texttt{InfoGain} selection of up to 11 predictors (\texttt{RANDOMFOREST\_SELECTED\_BALANCED}). Validation folds remain untouched.
+\end{itemize}
 
-\begin{{center}}
-\includegraphics[width=355bp]{{page-12-figure-01-1.png}}
-\end{{center}}
+\begin{center}
+\includegraphics[width=355bp]{page-12-figure-01-1.png}
+\end{center}
 
-\begin{{itemize}}
-\item \textbf{{Association Rule Mining (Apriori):}} To complement classification with human-readable rules, \texttt{{SequenceMining.java}} discretizes numeric attributes into 5 bins and runs Apriori with \texttt{{numRules = 50}}, \texttt{{minMetric (confidence) = 0.60}}, and \texttt{{lowerBoundMinSupport = 0.05}} (converging at support = 0.20, or 2,000 instances, after 16 cycles).
-\end{{itemize}}
+\begin{itemize}
+\item \textbf{Association Rule Mining (Apriori):} To complement classification with human-readable rules, \texttt{SequenceMining.java} discretizes numeric attributes into 5 bins and runs Apriori with \texttt{numRules = 50}, \texttt{minMetric (confidence) = 0.60}, and \texttt{lowerBoundMinSupport = 0.05} (converging at support = 0.20, or 2,000 instances, after 16 cycles).
+\end{itemize}
 
-\begin{{lstlisting}}[style=output, caption={{Top Association Rules from output/apriori.txt}}]
-{apriori_short}
-\end{{lstlisting}}
+\begin{lstlisting}[style=output, caption={Top Association Rules from output/apriori.txt}]
+Apriori
+=======Minimum support: 0.2 (2000 instances)
+Minimum metric <confidence>: 0.6
+Number of cycles performed: 16
 
-\subsection{{Comparison of Results}}
-Comparing the unbalanced baselines against \texttt{{RANDOMFOREST\_SELECTED\_BALANCED}} demonstrates a clear precision--recall trade-off:
-\begin{{itemize}}
-\item Detecting positive (\texttt{{Yes}}) heart disease cases rises from \textbf{{0 of 2,000 (0.0\% recall)}} in both baselines to \textbf{{606 of 2,000 (30.3\% recall, 0.242 F1-score for \texttt{{Yes}})}}.
-\item Macro F1 improves from \textbf{{0.4444}} to \textbf{{0.4949}}, and CV build time drops from 13,369.89 ms to \textbf{{4,080.91 ms}} due to dimensionality reduction (11 features).
-\item Overall accuracy decreases from 80.00\% to 62.12\% because balancing introduces 2,394 false positives among the 8,000 \texttt{{No}} instances.
-\end{{itemize}}
+Generated sets of large itemsets:
 
-\begin{{center}}
-\includegraphics[width=250bp]{{page-17-figure-04-1.png}}
-\end{{center}}
+Size of set of large itemsets L(1): 50
 
-\section{{Model Evaluation}}
-\textbf{{Objective:}} Evaluate all final models rigorously using stratified 10-fold cross-validation (\texttt{{seed = 1}}).
+Size of set of large itemsets L(2): 109
 
-\subsection{{Performance Metrics}}
-\begin{{center}}
+Size of set of large itemsets L(3): 33
+
+Best rules found:
+
+ 1. Gender=Male Low HDL Cholesterol=Yes 2516 ==> Heart Disease Status=No 2050    <conf:(0.81)> lift:(1.02) lev:(0) [37] conv:(1.08)
+ 2. Gender=Male High LDL Cholesterol=No 2546 ==> Heart Disease Status=No 2072    <conf:(0.81)> lift:(1.02) lev:(0) [35] conv:(1.07)
+ 3. Stress Level=Low 3320 ==> Heart Disease Status=No 2698    <conf:(0.81)> lift:(1.02) lev:(0) [41] conv:(1.07)
+ 4. Family Heart Disease=Yes High LDL Cholesterol=No 2475 ==> Heart Disease Status=No 2008    <conf:(0.81)> lift:(1.01) lev:(0) [27] conv:(1.06)
+ 5. High Blood Pressure=Yes Low HDL Cholesterol=Yes 2534 ==> Heart Disease Status=No 2050    <conf:(0.81)> lift:(1.01) lev:(0) [22] conv:(1.04)
+ 6. Alcohol Consumption=None 2554 ==> Heart Disease Status=No 2065    <conf:(0.81)> lift:(1.01) lev:(0) [21] conv:(1.04)
+ 7. Gender=Male Family Heart Disease=Yes 2485 ==> Heart Disease Status=No 2009    <conf:(0.81)> lift:(1.01) lev:(0) [20] conv:(1.04)
+ 8. Gender=Male High Blood Pressure=Yes 2547 ==> Heart Disease Status=No 2059    <conf:(0.81)> lift:(1.01) lev:(0) [21] conv:(1.04)
+ 9. High Blood Pressure=No Low HDL Cholesterol=No 2491 ==> Heart Disease Status=No 2010    <conf:(0.81)> lift:(1.01) lev:(0) [17] conv:(1.03)
+10. Family Heart Disease=Yes High Blood Pressure=Yes 2543 ==> Heart Disease Status=No 2051    <conf:(0.81)> lift:(1.01) lev:(0) [16] conv:(1.03)
+11. Gender=Male Diabetes=Yes 2489 ==> Heart Disease Status=No 2007    <conf:(0.81)> lift:(1.01) lev:(0) [15] conv:(1.03)
+12. Gender=Male 5003 ==> Heart Disease Status=No 4034    <conf:(0.81)> lift:(1.01) lev:(0) [31] conv:(1.03)
+13. Smoking=Yes High LDL Cholesterol=No 2607 ==> Heart Disease Status=No 2101    <conf:(0.81)> lift:(1.01) lev:(0) [15] conv:(1.03)
+14. Low HDL Cholesterol=No High LDL Cholesterol=No 2493 ==> Heart Disease Status=No 2009    <conf:(0.81)> lift:(1.01) lev:(0) [14] conv:(1.03)
+15. Gender=Male Diabetes=No 2496 ==> Heart Disease Status=No 2011    <conf:(0.81)> lift:(1.01) lev:(0) [14] conv:(1.03)
+16. Alcohol Consumption=Medium 2500 ==> Heart Disease Status=No 2014    <conf:(0.81)> lift:(1.01) lev:(0) [13] conv:(1.03)
+17. Sugar Consumption=Medium 3250 ==> Heart Disease Status=No 2616    <conf:(0.8)> lift:(1.01) lev:(0) [15] conv:(1.02)
+18. Family Heart Disease=No Low HDL Cholesterol=Yes 2491 ==> Heart Disease Status=No 2005    <conf:(0.8)> lift:(1.01) lev:(0) [12] conv:(1.02)
+19. Gender=Male Family Heart Disease=No 2505 ==> Heart Disease Status=No 2016    <conf:(0.8)> lift:(1.01) lev:(0) [11] conv:(1.02)
+20. Diabetes=No High LDL Cholesterol=No 2525 ==> Heart Disease Status=No 2032    <conf:(0.8)> lift:(1.01) lev:(0) [11] conv:(1.02)
+21. High LDL Cholesterol=No 5036 ==> Heart Disease Status=No 4044    <conf:(0.8)> lift:(1) lev:(0) [15] conv:(1.01)
+22. Family Heart Disease=Yes 4975 ==> Heart Disease Status=No 3995    <conf:(0.8)> lift:(1) lev:(0) [15] conv:(1.01)
+23. Gender=Male Smoking=Yes 2538 ==> Heart Disease Status=No 2038    <conf:(0.8)> lift:(1) lev:(0) [7] conv:(1.01)
+... (50 rules total in output/apriori.txt)
+\end{lstlisting}
+
+\subsection{Comparison of Results}
+Comparing the unbalanced baselines against \texttt{RANDOMFOREST\_SELECTED\_BALANCED} demonstrates a clear precision--recall trade-off:
+\begin{itemize}
+\item Detecting positive (\texttt{Yes}) heart disease cases rises from \textbf{0 of 2,000 (0.0\% recall)} in both baselines to \textbf{606 of 2,000 (30.3\% recall, 0.242 F1-score for \texttt{Yes})}.
+\item Macro F1 improves from \textbf{0.4444} to \textbf{0.4949}, and CV build time drops from 13,369.89 ms to \textbf{4,080.91 ms} due to dimensionality reduction (11 features).
+\item Overall accuracy decreases from 80.00\% to 62.12\% because balancing introduces 2,394 false positives among the 8,000 \texttt{No} instances.
+\end{itemize}
+
+\begin{center}
+\includegraphics[width=250bp]{page-17-figure-04-1.png}
+\end{center}
+
+\section{Model Evaluation}
+\textbf{Objective:} Evaluate all final models rigorously using stratified 10-fold cross-validation (\texttt{seed = 1}).
+
+\subsection{Performance Metrics}
+\begin{center}
 \scriptsize
-\begin{{tabular}}{{|l|r|r|r|r|r|r|}}
+\begin{tabular}{|l|r|r|r|r|r|r|}
 \hline
-\textbf{{Method}} & \textbf{{Acc. (\%)}} & \textbf{{Bal. Acc. (\%)}} & \textbf{{Macro F1}} & \textbf{{Weighted AUC}} & \textbf{{CV Build (ms)}} & \textbf{{CV Predict (ms)}} \\ \hline
+\textbf{Method} & \textbf{Acc. (\%)} & \textbf{Bal. Acc. (\%)} & \textbf{Macro F1} & \textbf{Weighted AUC} & \textbf{CV Build (ms)} & \textbf{CV Predict (ms)} \\ \hline
 Naive Bayes & 80.00 & 50.00 & 0.4444 & 0.4928 & 176.8 & 29.9 \\ \hline
 Random Forest & 80.00 & 50.00 & 0.4444 & 0.5053 & 13,369.9 & 295.1 \\ \hline
 RF + Sel. + Bal. & 62.12 & 50.19 & 0.4949 & 0.5042 & 4,080.9 & 311.2 \\ \hline
-\end{{tabular}}
-\end{{center}}
+\end{tabular}
+\end{center}
 
-\begin{{center}}
+\begin{center}
 \scriptsize
-\begin{{tabular}}{{|l|r|r|r|r|r|}}
+\begin{tabular}{|l|r|r|r|r|r|}
 \hline
-\textbf{{Method / Class}} & \textbf{{Precision}} & \textbf{{Recall}} & \textbf{{F-Measure}} & \textbf{{FP Rate}} & \textbf{{ROC Area}} \\ \hline
+\textbf{Method / Class} & \textbf{Precision} & \textbf{Recall} & \textbf{F-Measure} & \textbf{FP Rate} & \textbf{ROC Area} \\ \hline
 Naive Bayes / No & 0.800 & 1.000 & 0.889 & 1.000 & 0.493 \\ \hline
 Naive Bayes / Yes & N/A & 0.000 & N/A & 0.000 & 0.493 \\ \hline
 Random Forest / No & 0.800 & 1.000 & 0.889 & 1.000 & 0.505 \\ \hline
 Random Forest / Yes & N/A & 0.000 & N/A & 0.000 & 0.505 \\ \hline
 RF + Sel. + Bal. / No & 0.801 & 0.701 & 0.747 & 0.697 & 0.504 \\ \hline
 RF + Sel. + Bal. / Yes & 0.202 & 0.303 & 0.242 & 0.299 & 0.504 \\ \hline
-\end{{tabular}}
-\end{{center}}
+\end{tabular}
+\end{center}
 
-\begin{{center}}
-\includegraphics[width=340bp]{{page-18-figure-02-1.png}}
-\end{{center}}
-\begin{{center}}
-\includegraphics[width=430bp]{{page-19-figure-02-1.png}}
-\end{{center}}
-\begin{{center}}
-\includegraphics[width=340bp]{{page-19-figure-03-1.png}}
-\end{{center}}
-\begin{{center}}
-\includegraphics[width=340bp]{{page-20-figure-01-1.png}}
-\end{{center}}
+\begin{center}
+\includegraphics[width=340bp]{page-18-figure-02-1.png}
+\end{center}
+\begin{center}
+\includegraphics[width=430bp]{page-19-figure-02-1.png}
+\end{center}
+\begin{center}
+\includegraphics[width=340bp]{page-19-figure-03-1.png}
+\end{center}
+\begin{center}
+\includegraphics[width=340bp]{page-20-figure-01-1.png}
+\end{center}
 
-\subsection{{Analysis of Results}}
-\begin{{itemize}}
-\item \textbf{{Accuracy vs.\ Minority Recall Trade-off:}} The 80.00\% accuracy of the two unbalanced baselines is solely an artifact of the 80/20 class distribution (zero \texttt{{Yes}} predictions). \texttt{{RF + Selection + Balancing}} breaks this majority-class collapse, recovering 30.3\% of positive cases and raising macro F1 to 0.4949.
-\item \textbf{{Low Discriminative Separability:}} Across all three models, Weighted ROC AUC stays near 0.50 (0.493--0.505) and balanced accuracy near 50\%, indicating strong feature overlap between \texttt{{No}} and \texttt{{Yes}} records in \texttt{{heart\_disease.csv}}.
-\item \textbf{{Apriori Interpretation:}} All top 50 rules conclude \texttt{{Heart Disease Status=No}} with confidence 0.80--0.81 and lift 1.00--1.02. Because both low-risk and high-risk premises (e.g., \texttt{{Stress Level=Low}} as well as \texttt{{High Blood Pressure=Yes}} or \texttt{{Smoking=Yes}}) yield ~80\% confidence, these rules reflect the 80\% majority base rate rather than strong predictive causality.
-\end{{itemize}}
+\subsection{Analysis of Results}
+\begin{itemize}
+\item \textbf{Accuracy vs.\ Minority Recall Trade-off:} The 80.00\% accuracy of the two unbalanced baselines is solely an artifact of the 80/20 class distribution (zero \texttt{Yes} predictions). \texttt{RF + Selection + Balancing} breaks this majority-class collapse, recovering 30.3\% of positive cases and raising macro F1 to 0.4949.
+\item \textbf{Low Discriminative Separability:} Across all three models, Weighted ROC AUC stays near 0.50 (0.493--0.505) and balanced accuracy near 50\%, indicating strong feature overlap between \texttt{No} and \texttt{Yes} records in \texttt{heart\_disease.csv}.
+\item \textbf{Apriori Interpretation:} All top 50 rules conclude \texttt{Heart Disease Status=No} with confidence 0.80--0.81 and lift 1.00--1.02. Because both low-risk and high-risk premises (e.g., \texttt{Stress Level=Low} as well as \texttt{High Blood Pressure=Yes} or \texttt{Smoking=Yes}) yield ~80\% confidence, these rules reflect the 80\% majority base rate rather than strong predictive causality.
+\end{itemize}
 
-\section{{Conclusions}}
+\section{Conclusions}
 This project delivered a complete, reproducible Java/Weka data mining framework covering CSV-to-ARFF ingestion, deterministic cleaning, fold-local imputation and Information Gain feature selection, class resampling, stratified 10-fold cross-validation, model serialization, and Apriori association rule mining.
 
-\textbf{{Key Findings \& Lessons Learned:}}
-\begin{{itemize}}
+\textbf{Key Findings \& Lessons Learned:}
+\begin{itemize}
 \item Evaluating imbalanced medical data using accuracy alone is misleading: unbalanced Naive Bayes and Random Forest achieved 80.00\% accuracy while missing 100\% of positive heart disease cases.
 \item Fitting imputation, feature selection, and resampling strictly inside each training fold eliminates data leakage and produces honest cross-validation estimates.
-\item \texttt{{RANDOMFOREST\_SELECTED\_BALANCED}} improved positive-class recall to 30.3\% and macro F1 to 0.4949, though near-random ROC AUC (~0.50) shows that the dataset's features have limited discriminative power without additional clinical markers or cost-sensitive/threshold-tuned modeling.
-\end{{itemize}}
+\item \texttt{RANDOMFOREST\_SELECTED\_BALANCED} improved positive-class recall to 30.3\% and macro F1 to 0.4949, though near-random ROC AUC (~0.50) shows that the dataset's features have limited discriminative power without additional clinical markers or cost-sensitive/threshold-tuned modeling.
+\end{itemize}
 
-All project objectives were achieved: the end-to-end Java pipeline runs cleanly on both relative and absolute paths, persists reusable \texttt{{ModelBundle}} artifacts, and produces full evaluation and Apriori reports.
+All project objectives were achieved: the end-to-end Java pipeline runs cleanly on both relative and absolute paths, persists reusable \texttt{ModelBundle} artifacts, and produces full evaluation and Apriori reports.
 
-\section{{References}}
-\begin{{enumerate}}
-\item Heart Disease Dataset (\texttt{{heart\_disease.csv}}), provided for IT160IU Data Mining Project.
-\item University of Waikato. ``Weka 3.8.6 Documentation \& Java API Guide.'' \url{{https://waikato.github.io/weka-wiki/use_weka_in_your_java_code/}}.
-\item Weka Javadocs: \texttt{{FilteredClassifier}}, \texttt{{NaiveBayes}}, \texttt{{RandomForest}}, \texttt{{Resample}}, \texttt{{ReplaceMissingValues}}, \texttt{{RemoveDuplicates}}, \texttt{{InfoGainAttributeEval}}, \texttt{{Discretize}}, \texttt{{Apriori}}, \texttt{{SerializationHelper}}. \url{{https://weka.sourceforge.io/doc.stable/}}.
-\item Noureddin Sadawi. ``WEKA API Tutorial Series (1/19, 2/19, 3/19, 9/19, 12/19).'' \textit{{YouTube}}, 2014.
+\section{References}
+\begin{enumerate}
+\item Heart Disease Dataset (\texttt{heart\_disease.csv}), provided for IT160IU Data Mining Project.
+\item University of Waikato. ``Weka 3.8.6 Documentation \& Java API Guide.'' \url{https://waikato.github.io/weka-wiki/use_weka_in_your_java_code/}.
+\item Weka Javadocs: \texttt{FilteredClassifier}, \texttt{NaiveBayes}, \texttt{RandomForest}, \texttt{Resample}, \texttt{ReplaceMissingValues}, \texttt{RemoveDuplicates}, \texttt{InfoGainAttributeEval}, \texttt{Discretize}, \texttt{Apriori}, \texttt{SerializationHelper}. \url{https://weka.sourceforge.io/doc.stable/}.
+\item Noureddin Sadawi. ``WEKA API Tutorial Series (1/19, 2/19, 3/19, 9/19, 12/19).'' \textit{YouTube}, 2014.
 \item GeeksforGeeks. ``Information Gain and Mutual Information for Machine Learning.'' 2024.
-\end{{enumerate}}
+\end{enumerate}
 
 \clearpage
 \appendix
-\section{{Code Snippets, Execution Instructions \& Submission Checklist}}
+\section{Code Snippets, Execution Instructions \& Submission Checklist}
 
-\subsection{{Core Java Pipeline Snippets}}
-\begin{{lstlisting}[style=java, caption={{HandleDirty.java -- Deterministic cleaning and descriptive export}}]
-{handle_dirty}
-\end{{lstlisting}}
+\subsection{Core Java Pipeline Snippets}
+\begin{lstlisting}[style=java, caption={HandleDirty.java -- Deterministic cleaning and descriptive export}]
+package cleaning;
 
-\begin{{lstlisting}[style=java, caption={{TrainingResample.java -- Fold-local minority class balancing}}]
-{resample_java}
-\end{{lstlisting}}
+import java.util.HashSet;
+import java.util.Set;
+import weka.core.Instances;
+import weka.filters.Filter;
+import weka.filters.unsupervised.attribute.ReplaceMissingValues;
 
-\begin{{lstlisting}[style=java, caption={{CSVtoARFF.java and ModelBundle.java -- Format conversion and persistence}}]
-{csv_to_arff}
+public class HandleDirty {
+    // Only deterministic row hygiene before splitting. Imputation must be fitted
+    // within each training fold; arbitrary valid medical outliers are preserved.
+    public Instances prepareForEvaluation(Instances input) {
+        if (input.classIndex() < 0) throw new IllegalArgumentException("Set the target before cleaning.");
+        Instances result = new Instances(input, 0);
+        Set<String> seen = new HashSet<>();
+        int missingLabels = 0;
+        for (int i = 0; i < input.numInstances(); i++) {
+            if (input.instance(i).classIsMissing()) { missingLabels++; continue; }
+            String key = java.util.Arrays.toString(input.instance(i).toDoubleArray());
+            if (seen.add(key)) result.add(input.instance(i));
+        }
+        System.out.println("Removed missing labels: " + missingLabels + "; exact duplicates: "
+                + (input.numInstances() - missingLabels - result.numInstances()));
+        return result;
+    }
 
-{model_bundle}
-\end{{lstlisting}}
+    // Descriptive clean-data export only, not the input to cross-validation.
+    public Instances apply(Instances input) throws Exception {
+        Instances data = prepareForEvaluation(input);
+        ReplaceMissingValues filter = new ReplaceMissingValues();
+        filter.setInputFormat(data);
+        return Filter.useFilter(data, filter);
+    }
+}
+\end{lstlisting}
 
-\subsection{{Full 10-Fold Cross-Validation Logs}}
-\begin{{lstlisting}[style=output, caption={{NAIVEBAYES\_evaluation.txt}}]
-{nb_eval}
-\end{{lstlisting}}
+\begin{lstlisting}[style=java, caption={TrainingResample.java -- Fold-local minority class balancing}]
+package classification;
 
-\begin{{lstlisting}[style=output, caption={{RANDOMFOREST\_evaluation.txt}}]
-{rf_eval}
-\end{{lstlisting}}
+import weka.classifiers.SingleClassifierEnhancer;
+import weka.classifiers.Classifier;
+import weka.core.Instance;
+import weka.core.Instances;
+import weka.filters.Filter;
+import weka.filters.supervised.instance.Resample;
 
-\begin{{lstlisting}[style=output, caption={{RANDOMFOREST\_SELECTED\_BALANCED\_evaluation.txt}}]
-{rf_sb_eval}
-\end{{lstlisting}}
+/** Balances only the training batch; prediction rows are never resampled. */
+public class TrainingResample extends SingleClassifierEnhancer {
+    private static final long serialVersionUID = 1L;
 
-\subsection{{Instructions for Running the Program}}
-The project is built with Java 17 and Maven (\texttt{{pom.xml}}) and supports both relative and absolute file paths:
-\begin{{lstlisting}[style=output]
+    public TrainingResample(Classifier classifier) { setClassifier(classifier); }
+
+    @Override public void buildClassifier(Instances data) throws Exception {
+        getCapabilities().testWithFail(data);
+        Resample filter = new Resample();
+        filter.setBiasToUniformClass(1.0);
+        filter.setSampleSizePercent(100);
+        filter.setRandomSeed(1);
+        filter.setNoReplacement(false);
+        filter.setInputFormat(data);
+        m_Classifier.buildClassifier(Filter.useFilter(data, filter));
+    }
+
+    @Override public double[] distributionForInstance(Instance instance) throws Exception {
+        return m_Classifier.distributionForInstance(instance);
+    }
+}
+\end{lstlisting}
+
+\begin{lstlisting}[style=java, caption={CSVtoARFF.java and ModelBundle.java -- Format conversion and persistence}]
+package project;
+
+public class CSVtoARFF {
+    public static void main(String[] args) throws Exception {
+        RuntimeConfig.configure();
+        if (args.length != 2) throw new IllegalArgumentException("Usage: project.CSVtoARFF <input.csv> <output.arff>");
+        new NewData().save(new Load_data().load(args[0]), args[1]);
+    }
+}
+
+package classification;
+
+import java.io.Serializable;
+import weka.classifiers.Classifier;
+import weka.core.Instances;
+
+/** Persists the fitted preprocessing and original schema with the trained model. */
+public class ModelBundle implements Serializable {
+    private static final long serialVersionUID = 1L;
+    public final Classifier classifier;
+    public final Instances header;
+    public ModelBundle(Classifier classifier, Instances data) {
+        this.classifier = classifier;
+        this.header = new Instances(data, 0);
+    }
+}
+\end{lstlisting}
+
+\subsection{Full 10-Fold Cross-Validation Logs}
+\begin{lstlisting}[style=output, caption={NAIVEBAYES\_evaluation.txt}]
+Method: NAIVEBAYES
+Stratified 10-fold CV; seed=1.
+All learned preprocessing and balancing are fitted on training folds only.
+
+Evaluation
+
+Correctly Classified Instances        8000               80      %
+Incorrectly Classified Instances      2000               20      %
+Kappa statistic                          0     
+Mean absolute error                      0.3203
+Root mean squared error                  0.4008
+Relative absolute error                100.0693 %
+Root relative squared error            100.2041 %
+Total Number of Instances            10000     
+Confusion matrix
+
+    a    b   <-- classified as
+ 8000    0 |    a = No
+ 2000    0 |    b = Yes
+Per-class metrics
+
+                 TP Rate  FP Rate  Precision  Recall   F-Measure  MCC      ROC Area  PRC Area  Class
+                 1.000    1.000    0.800      1.000    0.889      ?        0.493     0.799     No
+                 0.000    0.000    ?          0.000    ?          ?        0.493     0.195     Yes
+Weighted Avg.    0.800    0.800    ?          0.800    ?          ?        0.493     0.678     
+Balanced accuracy: 0.500000; macro F1 (zero for zero denominator): 0.444444
+Weka '?' / CSV NaN means an undefined metric (e.g. no predicted positives).
+Build time: 176.840 ms; prediction time: 29.919 ms
+Final model build on all training rows: 7.948 ms
+\end{lstlisting}
+
+\begin{lstlisting}[style=output, caption={RANDOMFOREST\_evaluation.txt}]
+Method: RANDOMFOREST
+Stratified 10-fold CV; seed=1.
+All learned preprocessing and balancing are fitted on training folds only.
+
+Evaluation
+
+Correctly Classified Instances        8000               80      %
+Incorrectly Classified Instances      2000               20      %
+Kappa statistic                          0     
+Mean absolute error                      0.3277
+Root mean squared error                  0.4041
+Relative absolute error                102.398  %
+Root relative squared error            101.0184 %
+Total Number of Instances            10000     
+Confusion matrix
+
+    a    b   <-- classified as
+ 8000    0 |    a = No
+ 2000    0 |    b = Yes
+Per-class metrics
+
+                 TP Rate  FP Rate  Precision  Recall   F-Measure  MCC      ROC Area  PRC Area  Class
+                 1.000    1.000    0.800      1.000    0.889      ?        0.505     0.798     No
+                 0.000    0.000    ?          0.000    ?          ?        0.505     0.204     Yes
+Weighted Avg.    0.800    0.800    ?          0.800    ?          ?        0.505     0.680     
+Balanced accuracy: 0.500000; macro F1 (zero for zero denominator): 0.444444
+Weka '?' / CSV NaN means an undefined metric (e.g. no predicted positives).
+Build time: 13369.891 ms; prediction time: 295.126 ms
+Final model build on all training rows: 1476.789 ms
+\end{lstlisting}
+
+\begin{lstlisting}[style=output, caption={RANDOMFOREST\_SELECTED\_BALANCED\_evaluation.txt}]
+Method: RANDOMFOREST_SELECTED_BALANCED
+Stratified 10-fold CV; seed=1.
+All learned preprocessing and balancing are fitted on training folds only.
+
+Evaluation
+
+Correctly Classified Instances        6212               62.12   %
+Incorrectly Classified Instances      3788               37.88   %
+Kappa statistic                          0.0032
+Mean absolute error                      0.435 
+Root mean squared error                  0.5109
+Relative absolute error                135.9117 %
+Root relative squared error            127.7185 %
+Total Number of Instances            10000     
+Confusion matrix
+
+    a    b   <-- classified as
+ 5606 2394 |    a = No
+ 1394  606 |    b = Yes
+Per-class metrics
+
+                 TP Rate  FP Rate  Precision  Recall   F-Measure  MCC      ROC Area  PRC Area  Class
+                 0.701    0.697    0.801      0.701    0.747      0.003    0.504     0.802     No
+                 0.303    0.299    0.202      0.303    0.242      0.003    0.504     0.202     Yes
+Weighted Avg.    0.621    0.617    0.681      0.621    0.646      0.003    0.504     0.682     
+Balanced accuracy: 0.501875; macro F1 (zero for zero denominator): 0.494933
+Weka '?' / CSV NaN means an undefined metric (e.g. no predicted positives).
+Build time: 4080.912 ms; prediction time: 311.157 ms
+Final model build on all training rows: 445.349 ms
+\end{lstlisting}
+
+\subsection{Instructions for Running the Program}
+The project is built with Java 17 and Maven (\texttt{pom.xml}) and supports both relative and absolute file paths:
+\begin{lstlisting}[style=output]
 # Build JAR and run unit tests (8 JUnit tests)
 ./mvnw clean package
 
@@ -381,14 +589,14 @@ java -cp target/heart-disease-mining-1.0.0.jar project.MainAppriori heart_diseas
 
 # Predict on new data using a saved ModelBundle
 java -cp target/heart-disease-mining-1.0.0.jar project.Predict output/RANDOMFOREST_SELECTED_BALANCED.model input.arff output/predictions.csv
-\end{{lstlisting}}
+\end{lstlisting}
 
-\subsection{{Submission Checklist}}
-\begin{{enumerate}}
-\item \textbf{{Report:}} \texttt{{report.pdf}} (compiled from \texttt{{report/main.tex}}).
-\item \textbf{{Code:}} \texttt{{src/}}, \texttt{{tests/}}, \texttt{{pom.xml}}, \texttt{{heart\_disease.csv}}, \texttt{{run.sh}}, and executable JAR in \texttt{{target/}}.
-\item \textbf{{Structure:}} All files organized cleanly in the repository (\url{{https://github.com/Thecornguy/Data-Mining-Final-Project}}).
-\item \textbf{{Testing:}} Verified with 8 JUnit tests covering relative/absolute paths, spaces in paths, non-trailing target columns, and disjoint train/test evaluation.
-\end{{enumerate}}
+\subsection{Submission Checklist}
+\begin{enumerate}
+\item \textbf{Report:} \texttt{report.pdf} (compiled from \texttt{report/main.tex}).
+\item \textbf{Code:} \texttt{src/}, \texttt{tests/}, \texttt{pom.xml}, \texttt{heart\_disease.csv}, \texttt{run.sh}, and executable JAR in \texttt{target/}.
+\item \textbf{Structure:} All files organized cleanly in the repository (\url{https://github.com/Thecornguy/Data-Mining-Final-Project}).
+\item \textbf{Testing:} Verified with 8 JUnit tests covering relative/absolute paths, spaces in paths, non-trailing target columns, and disjoint train/test evaluation.
+\end{enumerate}
 
-\end{{document}}
+\end{document}
